@@ -1061,38 +1061,38 @@
     }
   ],
   "immutableReferences": {
-    "418": [
+    "0": [
       {
-        "length": 32,
-        "start": 1274
+        "start": 1274,
+        "length": 32
       },
       {
-        "length": 32,
-        "start": 6382
+        "start": 6382,
+        "length": 32
       },
       {
-        "length": 32,
-        "start": 7632
+        "start": 7632,
+        "length": 32
       },
       {
-        "length": 32,
-        "start": 7871
+        "start": 7871,
+        "length": 32
       },
       {
-        "length": 32,
-        "start": 8158
+        "start": 8158,
+        "length": 32
       }
     ],
-    "420": [
+    "1": [
       {
-        "length": 32,
-        "start": 3543
+        "start": 3543,
+        "length": 32
       }
     ],
-    "422": [
+    "2": [
       {
-        "length": 32,
-        "start": 3755
+        "start": 3755,
+        "length": 32
       }
     ]
   },

@@ -23,6 +23,10 @@ describe('RatchetV2 build identity', function () {
     const code = await ethers.provider.getCode(await ratchet.getAddress());
     const normalized = normalizeRuntime(code, sdk.immutableReferences);
     expect(normalized).to.equal(sdk.deployedBytecodeHash);
-    expect(Object.keys(sdk.immutableReferences).length).to.be.greaterThan(0);
+    const keys = Object.keys(sdk.immutableReferences);
+    expect(keys.length).to.be.greaterThan(0);
+    // Keys must be positional indices so the committed build identity is
+    // reproducible across machines and compiler runs.
+    expect(keys).to.deep.equal(keys.map((_, i) => String(i)));
   });
 });
