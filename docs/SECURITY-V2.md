@@ -1,4 +1,4 @@
-﻿# Ratchet v2 Security Model
+# Ratchet v2 Security Model
 
 ## Protected assets
 

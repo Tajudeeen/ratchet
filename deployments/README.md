@@ -1,4 +1,4 @@
-﻿# Deployment manifests
+# Deployment manifests
 
 `npm run deploy:v2` writes a manifest to `deployments/aevum-testnet.json` (or
 `RATCHET_MANIFEST`).
@@ -19,3 +19,6 @@ npm run verify:deployment
 ```
 
 Do not put private keys, API secrets, or signed payment payloads in manifests.
+
+Quarantined manifests (`deployments/*.compromised.json`) are ignored by Git and
+must never be published as live deployments.

@@ -6,6 +6,9 @@ Ratchet v2 (`contracts/RatchetV2.sol`) is the supported contract. The legacy
 `contracts/Ratchet.sol` deployment is frozen as a hackathon demonstration and is
 not supported for new funds.
 
+Deployment status, including addresses that must not be funded, is tracked in
+[docs/DEPLOYMENT-STATUS.md](docs/DEPLOYMENT-STATUS.md).
+
 ## Reporting
 
 Report suspected vulnerabilities privately to the repository owner. Do not open

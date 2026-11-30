@@ -39,7 +39,7 @@ async function main() {
   await client.assertChain();
   const owner = new ethers.Wallet(key('DEPLOYER_PRIVATE_KEY'), client.provider);
   // Throwaway agent key (sign-only, no gas) and payee (any address).
-  const agent = new ethers.Wallet('0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d');
+  const agent = ethers.Wallet.createRandom();
   const payee = '0x90F79bf6EB2c4f870365E785982E1f101E93b906';
   const sid = ethers.id('sdk-live-' + Date.now());
   const pid = ethers.id('sdk-live-payment-1');

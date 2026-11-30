@@ -1,18 +1,28 @@
 const { ethers } = require("hardhat");
 
+// Legacy v1 deployer. Kept for historical reproduction only; the supported
+// product deploys with scripts/deploy-v2.cjs.
+// Never reuse a wallet whose private key has been disclosed anywhere.
+
+// The legacy v1 owner. That key was disclosed publicly, so any deployment
+// owned by it is unsafe. Refuse it instead of nudging anyone to reuse it.
+const DISCLOSED_DEPLOYER = "0x541291139b59570D1CD5D0E64df217b3F6efd7c8";
+
 async function main() {
   const signers = await ethers.getSigners();
   if (!process.env.DEPLOYER_PRIVATE_KEY || signers.length === 0) {
     throw new Error(
-      "DEPLOYER_PRIVATE_KEY is not set. In your own terminal: export DEPLOYER_PRIVATE_KEY=0x... " +
-      "(for wallet 0x541291139b59570D1CD5D0E64df217b3F6efd7c8). Never paste a key into chat."
+      "DEPLOYER_PRIVATE_KEY is not set. Export it in your own terminal, or put it in a " +
+      "gitignored .env file. Use a fresh throwaway testnet wallet. Never paste a key into chat."
     );
   }
   const [deployer] = signers;
   const address = await deployer.getAddress();
-  const expected = "0x541291139b59570D1CD5D0E64df217b3F6efd7c8";
-  if (address.toLowerCase() !== expected.toLowerCase()) {
-    throw new Error(`Deployer is ${address}, expected ${expected}. Set DEPLOYER_PRIVATE_KEY for that funded wallet.`);
+  if (address.toLowerCase() === DISCLOSED_DEPLOYER.toLowerCase()) {
+    throw new Error(
+      "Refusing to deploy from the disclosed legacy deployer wallet " + address + ". " +
+      "Use a fresh key; see docs/DEPLOYMENT-STATUS.md."
+    );
   }
 
   const chainId = (await ethers.provider.getNetwork()).chainId;

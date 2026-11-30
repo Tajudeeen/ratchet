@@ -11,7 +11,7 @@ npm run abi:check
 npm test
 ```
 
-Result: **40 passing**.
+Result: **41 passing**.
 
 | Suite | Tests | Coverage focus |
 |---|---:|---|
@@ -28,7 +28,11 @@ Result: **40 passing**.
 - `sdk/v2/abi.json` is generated from compiler output and checked by `npm run abi:check`.
 - Deployment verification normalizes immutable slots before comparing live runtime code to the committed build hash.
 
-## Internal review\n\nSee [`docs/AUDIT-INTERNAL-V2.md`](docs/AUDIT-INTERNAL-V2.md). This is an internal review, not an external audit.\n\n## Dependency status
+## Internal review
+
+See [docs/AUDIT-INTERNAL-V2.md](docs/AUDIT-INTERNAL-V2.md). This is an internal review, not an external audit.
+
+## Dependency status
 
 `npm audit --omit=dev` reports no runtime dependency findings. The remaining
 advisories are in development tooling. Track and update them deliberately; do

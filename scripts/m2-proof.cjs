@@ -50,10 +50,10 @@ async function main() {
   const chainId = (await ethers.provider.getNetwork()).chainId;
   if (chainId !== 44005n) throw new Error(`Wrong chain ${chainId}`);
 
-  // Deterministic throwaway agent/payee wallets — no funds needed; owner submits all txs.
-  const agent = new ethers.Wallet("0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d");
-  const agent2 = new ethers.Wallet("0x5de4111afa1a4b94908f83103eb1f1706367c2e68ca870fc3fb9a804cdab365a");
-  const payee = new ethers.Wallet("0x7c852118294e51e653712a81e05800f419141751be58f605c371e15141b007a6");
+  // Ephemeral throwaway agent/payee wallets — no funds needed; owner submits all txs.
+  const agent = ethers.Wallet.createRandom();
+  const agent2 = ethers.Wallet.createRandom();
+  const payee = ethers.Wallet.createRandom();
   console.log("agent:", agent.address, "agent2:", agent2.address, "payee:", payee.address);
 
   const ratchet = await ethers.getContractAt("Ratchet", RATCHET);

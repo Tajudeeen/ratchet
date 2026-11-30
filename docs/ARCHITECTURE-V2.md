@@ -1,4 +1,4 @@
-﻿# Ratchet v2 Architecture
+# Ratchet v2 Architecture
 
 ## Product boundary
 

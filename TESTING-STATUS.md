@@ -1,4 +1,5 @@
 > **Legacy v1 status — frozen.** The supported contract is Ratchet v2. See [TESTING-STATUS-V2.md](TESTING-STATUS-V2.md).
+> The v1 deployment is historical; do not fund it. See [docs/DEPLOYMENT-STATUS.md](docs/DEPLOYMENT-STATUS.md).
 
 # Testing Status
 

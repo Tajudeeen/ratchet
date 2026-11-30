@@ -42,12 +42,13 @@
 
 ## Verification evidence
 
-- `npm test` → **40 passing**
+- `npm test` → **41 passing**
 - `npm run abi:check` → in sync
 - `npm audit --omit=dev --audit-level=high` → **0 vulnerabilities**
 - `test/build-identity.cjs` → live runtime code matches the committed build after immutable-slot normalization
 - Reentrancy tests → state rollback on malicious token callbacks
-- Randomized invariants → accounting, caps, and replay safety across 60 operations\n- Deployment dry run on a disposable local chain → deploy manifest generated and independently verified
+- Randomized invariants → accounting, caps, and replay safety across 60 operations
+- Deployment dry run on a disposable local chain → deploy manifest generated and independently verified
 
 ## Release gate
 

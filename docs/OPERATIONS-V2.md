@@ -22,6 +22,9 @@ Do not use one key for all roles in production.
 
 ## Deployment checklist
 
+Status of existing deployments is tracked in [DEPLOYMENT-STATUS.md](DEPLOYMENT-STATUS.md).
+Do not fund any address listed there as compromised or frozen.
+
 1. Run `npm run preflight:v2`; confirm chain, token code, guardian, gas estimate, and deployer balance.
 2. Deploy with `npm run deploy:v2`.
 3. Confirm the script reports a matching build/runtime hash.

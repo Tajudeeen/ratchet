@@ -7,12 +7,18 @@ const fs = require('fs');
 const path = require('path');
 const { ethers } = require('ethers');
 const sdk = require('../sdk/v2');
+const { isCompromisedDeployment } = require('../lib/unsafe-addresses.cjs');
 require('../lib/env.cjs').loadEnv();
 
 async function main() {
   const file = path.resolve(process.cwd(), process.env.RATCHET_MANIFEST || 'deployments/aevum-testnet.json');
   if (!fs.existsSync(file)) throw new Error('manifest not found: ' + file);
   const m = JSON.parse(fs.readFileSync(file, 'utf8'));
+
+  if (isCompromisedDeployment(m.address)) {
+    console.error('REFUSED: ' + m.address + ' is a known-compromised deployment. See docs/DEPLOYMENT-STATUS.md.');
+    process.exit(1);
+  }
 
   const client = sdk.createClient({
     rpc: m.rpc,

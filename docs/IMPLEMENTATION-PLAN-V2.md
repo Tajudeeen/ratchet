@@ -1,4 +1,4 @@
-﻿# Ratchet v2 Implementation Plan
+# Ratchet v2 Implementation Plan
 
 ## Milestone 1: contract core
 

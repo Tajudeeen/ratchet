@@ -7,7 +7,7 @@ var RatchetSite = (function () {
   var EXPLORER = "https://explorer-test.qday.info";
   var SITE = "https://tajudeeen.github.io/ratchet/";
   var V2_DOCS = "https://github.com/Tajudeeen/ratchet/blob/main/docs/ARCHITECTURE-V2.md";
-  var LEGACY_BANNER = '<div class="legacy-banner"><div class="wrap"><b>Legacy v1 demonstration — frozen.</b> The supported product is Ratchet v2 with immutable sessions, rotatable ownership and exact token accounting. <a href="' + V2_DOCS + '">Read the v2 architecture &amp; migration →</a></div></div>';
+  var LEGACY_BANNER = '<div class="legacy-banner"><div class="wrap"><b>Legacy v1 demonstration — frozen.</b> No approved deployment exists; it is testnet history and nothing here should be funded. The supported product is Ratchet v2 with immutable sessions, rotatable ownership and exact token accounting. <a href="' + V2_DOCS + '">Read the v2 architecture &amp; migration →</a></div></div>';
 
   var NAV = [
     ["index", "index.html", "Entry"],

@@ -1,4 +1,4 @@
-﻿# Migrating from legacy Ratchet to v2
+# Migrating from legacy Ratchet to v2
 
 The legacy Aevum deployment at `0x2B38CC9b84Bd3a568ccc7817B10Dc98C8ABdAB36` is a historical hackathon demonstration. Its owner is immutable and its deployer credential was previously disclosed, so it must not receive new funds.
 

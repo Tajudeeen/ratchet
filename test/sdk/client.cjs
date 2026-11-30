@@ -6,7 +6,7 @@ const { createClient, toUnits, PAYMENT_TYPES, ERRORS } = require('../../sdk');
 describe('Ratchet SDK (agent-side client)', function () {
   const sid = ethers.id('sdk-session');
   const pid = ethers.id('sdk-payment');
-  const agent = new ethers.Wallet('0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d');
+  const agent = ethers.Wallet.createRandom();
   const payee = '0x90F79bf6EB2c4f870365E785982E1f101E93b906';
 
   it('exports the pinned Aevum network and contract', function () {
@@ -44,7 +44,7 @@ describe('Ratchet SDK (agent-side client)', function () {
 
   it('rejects a signer that does not match the session agent', async function () {
     const c = createClient();
-    const wrong = new ethers.Wallet('0x5de4111afa1a4b94908f83103eb1f1706367c2e68ca870fc3fb9a804cdab365a');
+    const wrong = ethers.Wallet.createRandom();
     const session = { sessionId: sid, agent: agent.address };
     try {
       await c.pay(wrong, session, { payee, amount: 0.2, paymentId: pid }, wrong);

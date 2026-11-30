@@ -17,6 +17,7 @@ const path = require('path');
 const { execSync } = require('child_process');
 const { ethers, network } = require('hardhat');
 const sdk = require('../sdk/v2');
+const { isDisclosedDeployer } = require('../lib/unsafe-addresses.cjs');
 
 async function main() {
   const guardian = process.env.GUARDIAN_ADDRESS;
@@ -32,6 +33,12 @@ async function main() {
   const chainId = Number((await ethers.provider.getNetwork()).chainId);
   const [deployer] = await ethers.getSigners();
   const deployerAddress = await deployer.getAddress();
+  if (isDisclosedDeployer(deployerAddress)) {
+    throw new Error(
+      'Refusing to deploy from the disclosed legacy deployer ' + deployerAddress +
+      '. Use a fresh key; see docs/DEPLOYMENT-STATUS.md.'
+    );
+  }
 
   const tokenCode = await ethers.provider.getCode(tokenAddress);
   if (tokenCode === '0x') throw new Error('TOKEN_ADDRESS has no code on this chain');

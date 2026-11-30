@@ -8,6 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const { ethers } = require('ethers');
 const sdk = require('../sdk/v2');
+const { isDisclosedDeployer } = require('../lib/unsafe-addresses.cjs');
 
 async function main() {
   const required = ['DEPLOYER_PRIVATE_KEY', 'GUARDIAN_ADDRESS', 'TOKEN_ADDRESS'];
@@ -69,6 +70,7 @@ async function main() {
     guardianNonZero: guardian !== ethers.ZeroAddress,
     gasLimitCoversEstimate: gasEstimate ? gasLimit >= gasEstimate : false,
     balanceCoversEstimate: estimatedCost ? balance >= estimatedCost : false,
+    deployerIsFresh: !isDisclosedDeployer(deployer),
   };
   const ready = Object.values(checks).every(Boolean);
 
