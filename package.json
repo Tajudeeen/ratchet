@@ -1,21 +1,29 @@
 {
   "name": "ratchet",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "SCOPE — scoped, expiring, revocable tUSD8 payment sessions for AI agents on Aevum (chain 44005)",
+  "description": "Scoped, expiring, revocable ERC-20 payment sessions for AI agents sharing one treasury",
   "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "compile": "hardhat compile",
     "test": "hardhat test",
+    "test:v2": "hardhat test test/ratchet-v2.cjs test/ratchet-v2-reentrancy.cjs test/ratchet-v2-invariants.cjs test/sdk/v2-client.cjs test/build-identity.cjs",
+    "abi": "node scripts/export-abi.cjs",
+    "abi:check": "node scripts/export-abi.cjs --check",
+    "deploy:v2": "hardhat run scripts/deploy-v2.cjs --network aevum",
+    "verify:deployment": "node scripts/verify-deployment.cjs",
+    "ratchet2": "node cli/ratchet-v2.cjs",
     "ratchet": "node cli/ratchet.cjs",
-    "site": "python3 -m http.server 8777",
-    "deploy:aevum": "hardhat run scripts/deploy.cjs --network aevum"
+    "site": "python3 -m http.server 8777"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-chai-matchers": "2.0.8",
     "@nomicfoundation/hardhat-ethers": "3.0.8",
     "chai": "4.5.0",
-    "ethers": "6.15.0",
-    "hardhat": "2.26.5"
+    "ethers": "6.17.0",
+    "hardhat": "2.30.0"
   }
 }

@@ -96,3 +96,9 @@ th{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mut
   .line{grid-template-columns:20px 1fr;gap:6px}
   .line .hash{grid-column:2}
 }
+
+
+.legacy-banner{background:#2b1d0e;color:#f5e7c8;border-bottom:1px solid #7a5a2e;font:500 12px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;padding:9px 0}
+.legacy-banner .wrap{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.legacy-banner b{color:#ffd27a;text-transform:uppercase;letter-spacing:.08em}
+.legacy-banner a{color:#ffd27a;text-decoration:underline}

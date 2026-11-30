@@ -6,6 +6,8 @@ var RatchetSite = (function () {
   var TUSD8 = "0x456569838f1d43009A91ebA4263147Afd7233483";
   var EXPLORER = "https://explorer-test.qday.info";
   var SITE = "https://tajudeeen.github.io/ratchet/";
+  var V2_DOCS = "https://github.com/Tajudeeen/ratchet/blob/main/docs/ARCHITECTURE-V2.md";
+  var LEGACY_BANNER = '<div class="legacy-banner"><div class="wrap"><b>Legacy v1 demonstration — frozen.</b> The supported product is Ratchet v2 with immutable sessions, rotatable ownership and exact token accounting. <a href="' + V2_DOCS + '">Read the v2 architecture &amp; migration →</a></div></div>';
 
   var NAV = [
     ["index", "index.html", "Entry"],
@@ -18,7 +20,7 @@ var RatchetSite = (function () {
     var links = NAV.map(function (n) {
       return '<a href="' + n[1] + '"' + (n[0] === active ? ' aria-current="page"' : "") + ">" + n[2] + "</a>";
     }).join("");
-    return '<div class="site-header"><div class="wrap">' +
+    return LEGACY_BANNER + '<div class="site-header"><div class="wrap">' +
       '<a class="brand" href="index.html">Ratchet<span>scoped agent payments · aevum 44005</span></a>' +
       "<nav>" + links + "</nav></div></div>";
   }

@@ -1,0 +1,50 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run compile
+      - run: npm run abi:check
+      - run: npm test
+      - name: Runtime dependency audit
+        run: npm audit --omit=dev --audit-level=high
+      - name: Full-tree audit (dev tooling, fails only on critical)
+        run: npm audit --audit-level=critical
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check source for committed private keys
+        run: |
+          set -euo pipefail
+          # Test fixtures intentionally contain publicly known Hardhat keys.
+          # Scan product source and configuration, excluding documented fixtures.
+          if git grep -nE "(PRIVATE_KEY|OWNER_KEY|AGENT_KEY|RELAYER_KEY|GUARDIAN_KEY)[[:space:]]*[:=][[:space:]]*['\"]?0x[0-9a-fA-F]{64}" -- \
+            ':!test/*' ':!scripts/m2-proof.cjs' ':!scripts/sdk-live.cjs'; then
+            echo "Potential private key assignment found in tracked source."
+            exit 1
+          fi
+          if git grep -nE "new (ethers\.)?Wallet\(['\"]0x[0-9a-fA-F]{64}" -- \
+            ':!test/*' ':!scripts/m2-proof.cjs' ':!scripts/sdk-live.cjs'; then
+            echo "Potential hardcoded wallet key found in tracked source."
+            exit 1
+          fi
+          echo "No private-key assignments or hardcoded wallet keys detected."

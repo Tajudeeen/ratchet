@@ -1,8 +1,72 @@
 # Ratchet
 
-Scoped, expiring, revocable tUSD8 payment sessions for AI agents sharing one budget — built for the [Aevum Builder Challenge #1](https://dorahacks.io/hackathon/qday/detail).
+Scoped, expiring, revocable ERC-20 payment sessions for AI agents sharing one treasury.
 
-A ratchet only turns one way: every `spend()` clicks the shared budget down one notch. Caps, expiry, allowlists, instant revocation, and single-use payment IDs are enforced **on-chain**.
+A ratchet only turns one way: every `spend()` clicks the shared budget down one notch. Caps, expiry, allowlists, instant revocation, pause, and session-scoped payment IDs are enforced **on-chain**.
+
+## Ratchet v2
+
+The supported product is **`contracts/RatchetV2.sol`**, an immutable treasury authorization primitive for one ERC-20 balance shared by multiple AI agents.
+
+- Agent signs an EIP-712 `Payment`; any funded relayer broadcasts `spend`.
+- Sessions are created once and cannot be overwritten, regranted, or revived.
+- Payment IDs are scoped to their session, so independent agents do not collide.
+- EOA signatures require canonical low-`s` ECDSA; ERC-1271 contract agents are supported.
+- Funding and settlement verify exact token balance deltas.
+- Owner is two-step transferable; guardian can pause but cannot move funds or unpause.
+- Direct token transfers are tracked as surplus and can be synchronized or recovered.
+- Session caps are authorization ceilings, not guaranteed allocations.
+
+**Model:** unreserved shared liquidity. If guaranteed allocation is required, use separate treasuries or add a reservation layer.
+
+### Quick start
+
+```bash
+npm ci
+npm run compile
+npm run abi           # regenerate sdk/v2/abi.json after contract changes
+npm test              # contract, adversarial, invariant, SDK, and build-identity tests
+npm run test:v2       # v2 suites only
+```
+
+Deploy to Aevum testnet:
+
+```bash
+export DEPLOYER_PRIVATE_KEY=0x...
+export GUARDIAN_ADDRESS=0x...
+export TOKEN_ADDRESS=0x...
+npm run deploy:v2
+npm run verify:deployment
+```
+
+Verify a published deployment:
+
+```bash
+npm run verify:deployment
+# checks chain, runtime hash, normalized build hash, and committed ABI/build identity
+```
+
+Operate:
+
+```bash
+npm run ratchet2 -- inspect
+npm run ratchet2 -- session 0x<Sid> 0x<Agent> 0.2 0.5 24
+npm run ratchet2 -- budget
+npm run ratchet2 -- status 0x<Sid>
+npm run ratchet2 -- sign 0x<Sid> 0x<Agent> 0x<Payee> 0.2 0x<Pid>
+npm run ratchet2 -- pay  0x<Sid> 0x<Agent> 0x<Payee> 0.2 0x<Pid>
+npm run ratchet2 -- verify 0x<TxHash>
+```
+
+Environment variables and manifests are documented in [`.env.example`](.env.example), [`docs/ARCHITECTURE-V2.md`](docs/ARCHITECTURE-V2.md), [`docs/SECURITY-V2.md`](docs/SECURITY-V2.md), and [`docs/MIGRATION-V2.md`](docs/MIGRATION-V2.md).
+
+### Legacy v1 deployment
+
+The original tUSD8 Aevum demo at `0x2B38CC9b84Bd3a568ccc7817B10Dc98C8ABdAB36` has an immutable owner whose deployer key was previously disclosed. **It is frozen as a historical demonstration and must not receive new funds.** There is no in-place upgrade. See [`docs/MIGRATION-V2.md`](docs/MIGRATION-V2.md).
+
+---
+
+# Legacy v1 demonstration (do not fund)
 
 ## What Is Actually Real (as of 2026-11-27)
 

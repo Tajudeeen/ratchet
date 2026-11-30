@@ -1,3 +1,5 @@
+> **Legacy v1 status — frozen.** The supported contract is Ratchet v2. See [TESTING-STATUS-V2.md](TESTING-STATUS-V2.md).
+
 # Testing Status
 
 ## 2026-11-27 — Milestone M1 (local) — PASS
