@@ -7,6 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const { ethers } = require('ethers');
 const sdk = require('../sdk/v2');
+require('../lib/env.cjs').loadEnv();
 
 async function main() {
   const file = path.resolve(process.cwd(), process.env.RATCHET_MANIFEST || 'deployments/aevum-testnet.json');

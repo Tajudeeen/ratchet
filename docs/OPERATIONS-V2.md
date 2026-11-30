@@ -22,7 +22,7 @@ Do not use one key for all roles in production.
 
 ## Deployment checklist
 
-1. Confirm RPC chain ID, token address, token decimals, and guardian address.
+1. Run `npm run preflight:v2`; confirm chain, token code, guardian, gas estimate, and deployer balance.
 2. Deploy with `npm run deploy:v2`.
 3. Confirm the script reports a matching build/runtime hash.
 4. Run `npm run verify:deployment`.

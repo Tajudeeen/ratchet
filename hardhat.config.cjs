@@ -1,3 +1,4 @@
+require('./lib/env.cjs').loadEnv();
 require("@nomicfoundation/hardhat-ethers");
 require("@nomicfoundation/hardhat-chai-matchers");
 

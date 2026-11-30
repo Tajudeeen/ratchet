@@ -34,6 +34,7 @@ const fs = require('fs');
 const path = require('path');
 const { ethers } = require('ethers');
 const sdk = require('../sdk/v2');
+require('../lib/env.cjs').loadEnv();
 
 const USAGE = `Ratchet v2
 

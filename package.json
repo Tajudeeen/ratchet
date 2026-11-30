@@ -13,6 +13,7 @@
     "test:v2": "hardhat test test/ratchet-v2.cjs test/ratchet-v2-reentrancy.cjs test/ratchet-v2-invariants.cjs test/sdk/v2-client.cjs test/build-identity.cjs",
     "abi": "node scripts/export-abi.cjs",
     "abi:check": "node scripts/export-abi.cjs --check",
+    "preflight:v2": "node scripts/preflight-v2.cjs",
     "deploy:v2": "hardhat run scripts/deploy-v2.cjs --network aevum",
     "verify:deployment": "node scripts/verify-deployment.cjs",
     "ratchet2": "node cli/ratchet-v2.cjs",

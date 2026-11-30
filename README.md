@@ -32,7 +32,10 @@ npm run test:v2       # v2 suites only
 Deploy to Aevum testnet:
 
 ```bash
-export DEPLOYER_PRIVATE_KEY=0x...
+cp .env.example .env   # fill in testnet values; .env is gitignored
+# or set DEPLOYER_PRIVATE_KEY, GUARDIAN_ADDRESS, TOKEN_ADDRESS in your shell
+npm run preflight:v2
+npm run deploy:v2
 export GUARDIAN_ADDRESS=0x...
 export TOKEN_ADDRESS=0x...
 npm run deploy:v2
