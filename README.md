@@ -40,6 +40,26 @@ AI agents.
 use separate treasuries or add a reservation layer. See
 [`docs/ARCHITECTURE-V2.md`](docs/ARCHITECTURE-V2.md).
 
+## Install on an existing Safe (the adoption path)
+
+`RatchetV2` is a standalone treasury. `RatchetModule` is the same policy engine
+installed **inside a Safe you already use** - no custody, no new address to fund,
+nothing to migrate. If you are evaluating whether this is useful, start here:
+[`docs/MODULE-SAFE.md`](docs/MODULE-SAFE.md).
+
+```solidity
+// installed on your Safe; funds never leave it
+RatchetModule module = new RatchetModule(address(safe), address(usdc));
+safe.enableModule(address(module));
+
+// executed BY the Safe
+module.grantSession(sessionId, agent, perCallCap, totalCap, validAfter, validBefore, false);
+```
+
+The property that distinguishes it: every settlement must debit the Safe and
+credit the payee by **exactly** the signed amount, or the whole call reverts.
+Fee-on-transfer, false-return, and partial tokens fail atomically.
+
 ## Quick start
 
 ```bash
@@ -123,12 +143,13 @@ not sufficient.
 
 | Path | Purpose |
 |---|---|
-| `contracts/RatchetV2.sol` | Supported contract |
+| `contracts/RatchetV2.sol` | Standalone treasury contract (custody model) |
+| `contracts/RatchetModule.sol` | Safe module: same policy, no custody (recommended) |
 | `sdk/v2/` | Agent-side client, typed data, and committed ABI/build identity |
 | `cli/ratchet-v2.cjs` | Operator and agent CLI |
 | `scripts/preflight-v2.cjs`, `scripts/deploy-v2.cjs`, `scripts/verify-deployment.cjs` | Deploy pipeline |
 | `test/` | Contract, reentrancy, invariant, SDK, and build-identity tests |
-| `docs/` | Architecture, security, operations, migration, audit, deployment status |
+| `docs/` | Architecture, security, operations, migration, audit, deployment status, Safe module, first-customer motion |
 | `deployments/` | Deployment manifests written by the deploy script |
 | `lib/unsafe-addresses.cjs` | Disclosed and compromised addresses the tooling refuses |
 

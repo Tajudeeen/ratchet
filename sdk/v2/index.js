@@ -175,10 +175,23 @@ function createClient(deployment) {
    * Check a payment against live state before signing. The contract re-checks
    * everything; this only gives fast, readable failures.
    */
+  /**
+   * Internal budget, where the deployment has one. The standalone RatchetV2
+   * tracks `remainingBudget`; the Safe module has none because the Safe's token
+   * balance is the hard limit. Returns null when the getter is absent.
+   */
+  async function readBudget() {
+    try {
+      return await contract.remainingBudget();
+    } catch (_) {
+      return null;
+    }
+  }
+
   async function preflight(value) {
     const [session, budget, paused, used] = await Promise.all([
       readSession(value.sessionId),
-      contract.remainingBudget(),
+      readBudget(),
       contract.paused(),
       contract.usedPaymentIds(value.sessionId, value.paymentId),
     ]);
@@ -191,7 +204,7 @@ function createClient(deployment) {
     if (used) fail('PaymentAlreadySettled', [value.sessionId, value.paymentId]);
     if (value.amount > session.perCallCap) fail('CapExceeded', [value.amount, session.perCallCap]);
     if (value.amount > session.available) fail('CapExceeded', [value.amount, session.available]);
-    if (value.amount > budget) fail('BudgetExhausted', [value.amount, budget]);
+    if (budget !== null && value.amount > budget) fail('BudgetExhausted', [value.amount, budget]);
     if (session.payeeRestricted && !(await contract.allowedPayees(value.sessionId, value.payee))) {
       fail('RecipientNotAllowed', [value.sessionId, value.payee]);
     }

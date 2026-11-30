@@ -11,7 +11,7 @@ npm run abi:check
 npm test
 ```
 
-Result: **41 passing**.
+Result: **53 passing**.
 
 | Suite | Tests | Coverage focus |
 |---|---:|---|
@@ -20,6 +20,7 @@ Result: **41 passing**.
 | `test/ratchet-v2-invariants.cjs` | 2 | seeded random operation sequences, accounting invariants, duplicate settlement |
 | `test/sdk/v2-client.cjs` | 7 | exact amount parsing, chain/domain checks, preflight, signing, relaying, receipts, error decoding |
 | `test/build-identity.cjs` | 1 | immutable-slot normalization and committed-build matching |
+| `test/ratchet-module.cjs` | 12 | Safe module: admin isolation, exact two-sided settlement, caps, replay, revocation, expiry, allowlists, insufficient balance, fee-on-transfer rollback, pause, SDK round-trip |
 | legacy v1 suites | 15 | preserved historical contract and SDK behavior |
 
 ## Compiler and build identity

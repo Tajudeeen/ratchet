@@ -18,29 +18,30 @@ if (!fs.existsSync(artifactPath)) {
 const artifact = JSON.parse(fs.readFileSync(artifactPath, 'utf8'));
 
 // Hardhat keeps immutable slot ranges in build-info, not in the artifact file.
-// The .dbg.json next to the artifact names the exact build-info file to use.
-function buildInfoFile() {
+// A build-info only lists the contracts it compiled, so an incremental compile
+// can produce one that omits RatchetV2. Try the artifact's own build-info first,
+// then any other build-info that actually contains the contract.
+function buildInfoCandidates() {
+  const files = [];
   const dbg = path.join(artifactDir, 'RatchetV2.dbg.json');
   if (fs.existsSync(dbg)) {
     try {
       const meta = JSON.parse(fs.readFileSync(dbg, 'utf8'));
-      if (meta.buildInfo) {
-        const candidate = path.join(root, 'artifacts', 'build-info', meta.buildInfo);
-        if (fs.existsSync(candidate)) return candidate;
-      }
-    } catch (_) { /* fall through to scanning */ }
+      if (meta.buildInfo) files.push(path.join(root, 'artifacts', 'build-info', meta.buildInfo));
+    } catch (_) { /* ignore malformed debug metadata */ }
   }
   const dir = path.join(root, 'artifacts', 'build-info');
-  if (!fs.existsSync(dir)) return null;
-  const files = fs.readdirSync(dir).filter((n) => n.endsWith('.json'))
-    .map((n) => path.join(dir, n))
-    .sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs);
-  return files[0] || null;
+  if (fs.existsSync(dir)) {
+    const rest = fs.readdirSync(dir)
+      .filter((n) => n.endsWith('.json'))
+      .map((n) => path.join(dir, n))
+      .sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs);
+    files.push(...rest);
+  }
+  return Array.from(new Set(files.filter((f) => fs.existsSync(f))));
 }
 
-function immutableReferences() {
-  const file = buildInfoFile();
-  if (!file) return {};
+function referencesFrom(file) {
   try {
     const info = JSON.parse(fs.readFileSync(file, 'utf8'));
     const contract = info.output && info.output.contracts
@@ -48,12 +49,19 @@ function immutableReferences() {
       && info.output.contracts['contracts/RatchetV2.sol'].RatchetV2;
     const refs = contract && contract.evm && contract.evm.deployedBytecode
       && contract.evm.deployedBytecode.immutableReferences;
-    return refs || {};
+    return refs && Object.keys(refs).length ? refs : null;
   } catch (_) {
-    return {};
+    return null;
   }
 }
 
+function immutableReferences() {
+  for (const file of buildInfoCandidates()) {
+    const refs = referencesFrom(file);
+    if (refs) return refs;
+  }
+  return {};
+}
 // Solidity keys immutable references by AST node id, which is not stable across
 // builds or machines. Emit sorted, deduplicated ranges under positional keys so
 // `npm run abi:check` is reproducible anywhere.

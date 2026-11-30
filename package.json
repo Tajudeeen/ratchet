@@ -10,7 +10,7 @@
   "scripts": {
     "compile": "hardhat compile",
     "test": "hardhat test",
-    "test:v2": "hardhat test test/ratchet-v2.cjs test/ratchet-v2-reentrancy.cjs test/ratchet-v2-invariants.cjs test/sdk/v2-client.cjs test/build-identity.cjs",
+    "test:v2": "hardhat test test/ratchet-v2.cjs test/ratchet-v2-reentrancy.cjs test/ratchet-v2-invariants.cjs test/ratchet-module.cjs test/sdk/v2-client.cjs test/build-identity.cjs",
     "abi": "node scripts/export-abi.cjs",
     "abi:check": "node scripts/export-abi.cjs --check",
     "preflight:v2": "node scripts/preflight-v2.cjs",
